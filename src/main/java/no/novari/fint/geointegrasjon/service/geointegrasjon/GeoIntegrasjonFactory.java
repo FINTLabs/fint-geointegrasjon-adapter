@@ -244,7 +244,16 @@ public class GeoIntegrasjonFactory {
         // setKodeverdiFromLink(resource.getSaksbehandler(), korrespondansepart::setSaksbehandler);
 
         Kontakt kontakt = objectFactory.createKontakt();
-        setKodeverdiFromLink(resource.getSaksbehandler(), kontakt::setNavn);
+
+        if (resource.getSaksbehandler() != null && !resource.getSaksbehandler().isEmpty()) {
+            setKodeverdiFromLink(resource.getSaksbehandler(), kontakt::setNavn);
+        } else {
+            kontakt.setNavn("");
+        }
+
+        log.debug("Korrespondansepart on Journalpost {} have Kontakt name: {}.",
+                resource.getJournalPostnummer(), kontakt.getNavn());
+
 
         korrespondansepart.setBehandlingsansvarlig("1"); // Ref 4.1.11 in the standard
         korrespondansepart.setKontakt(kontakt);
