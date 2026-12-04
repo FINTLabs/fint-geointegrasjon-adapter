@@ -251,9 +251,8 @@ public class GeoIntegrasjonFactory {
             kontakt.setNavn("");
         }
 
-        log.debug("Korrespondansepart on Journalpost {} have Kontakt name: {}.",
+        log.debug("Korrespondansepart on Journalpost {} (journalpostnummer) have Kontakt name: '{}'.",
                 resource.getJournalPostnummer(), kontakt.getNavn());
-
 
         korrespondansepart.setBehandlingsansvarlig("1"); // Ref 4.1.11 in the standard
         korrespondansepart.setKontakt(kontakt);
