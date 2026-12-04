@@ -237,7 +237,6 @@ public class GeoIntegrasjonFactory {
         setKodeverdiFromLink(resource.getJournalenhet(),
                 objectFactory::createJournalenhet,
                 korrespondansepart::setJournalenhet);
-        setKodeverdiFromLink(resource.getSaksbehandler(), korrespondansepart::setSaksbehandlerInit);
 
         // Should not be set according to 4.4.8
         // setKodeverdiFromLink(resource.getAdministrativEnhet(), korrespondansepart::setAdministrativEnhet);
@@ -247,12 +246,14 @@ public class GeoIntegrasjonFactory {
 
         if (resource.getSaksbehandler() != null && !resource.getSaksbehandler().isEmpty()) {
             setKodeverdiFromLink(resource.getSaksbehandler(), kontakt::setNavn);
+            setKodeverdiFromLink(resource.getSaksbehandler(), korrespondansepart::setSaksbehandlerInit);
         } else {
             kontakt.setNavn("");
+            korrespondansepart.setSaksbehandlerInit("");
         }
 
-        log.debug("Korrespondansepart on Journalpost {} (journalpostnummer) have Kontakt name: '{}'.",
-                resource.getJournalPostnummer(), kontakt.getNavn());
+        log.debug("Korrespondansepart on Journalpost {} (journalpostnummer) have Kontakt name: '{}' and saksbehandlerInit: {}",
+                resource.getJournalPostnummer(), kontakt.getNavn(), korrespondansepart.getSaksbehandlerInit());
 
         korrespondansepart.setBehandlingsansvarlig("1"); // Ref 4.1.11 in the standard
         korrespondansepart.setKontakt(kontakt);
