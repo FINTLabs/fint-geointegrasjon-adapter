@@ -12,6 +12,7 @@ import no.novari.fint.model.resource.arkiv.noark.*;
 import no.novari.fint.model.resource.felles.kompleksedatatyper.AdresseResource;
 import no.geointegrasjon.arkiv.oppdatering.*;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.jooq.lambda.function.Consumer2;
 import org.jooq.lambda.tuple.Tuple;
 import org.jooq.lambda.tuple.Tuple2;
@@ -293,7 +294,7 @@ public class GeoIntegrasjonFactory {
                 result::setKorrespondanseparttype);
 
         if (result.getKorrespondanseparttype() != null &&
-                StringUtils.equalsAnyIgnoreCase(result.getKorrespondanseparttype().getKodeverdi(), "IA", "IM")) {
+                Strings.CI.equalsAny(result.getKorrespondanseparttype().getKodeverdi(), "IA", "IM")) {
             setKodeverdiFromLink(journalpostResource.getAdministrativEnhet(), result::setAdministrativEnhetInit);
             setKodeverdiFromLink(journalpostResource.getJournalenhet(),
                     objectFactory::createJournalenhet,
@@ -396,7 +397,7 @@ public class GeoIntegrasjonFactory {
     }
 
     private void setNavn(String navn, Person person) {
-        if (StringUtils.contains(navn, ", ")) {
+        if (Strings.CS.contains(navn, ", ")) {
             person.setEtternavn(StringUtils.substringBefore(navn, ", "));
             person.setFornavn(StringUtils.substringAfter(navn, ", "));
         } else {
